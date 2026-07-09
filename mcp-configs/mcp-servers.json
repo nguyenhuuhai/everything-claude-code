@@ -10,6 +10,11 @@
       },
       "description": "Jira issue tracking — search, create, update, comment, transition issues"
     },
+    "ado": {
+      "command": "npx",
+      "args": ["-y", "@azure-devops/mcp", "YOUR_ADO_ORG_HERE"],
+      "description": "Azure DevOps (official Microsoft server) — work items, repos, pipelines, boards, wikis. Auth via Azure CLI: run `az login` before use; no PAT stored in config. Replace YOUR_ADO_ORG_HERE with your organization name (the `dev.azure.com/<org>` slug)."
+    },
     "github": {
       "command": "npx",
       "args": ["-y", "@modelcontextprotocol/server-github"],
