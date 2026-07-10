@@ -176,6 +176,7 @@ commands:
   - go-test
   - gradle-build
   - harness-audit
+  - harness-evaluate
   - hookify
   - hookify-configure
   - hookify-help

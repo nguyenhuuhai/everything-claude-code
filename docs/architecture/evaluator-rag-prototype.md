@@ -122,6 +122,50 @@ Current corpus:
   expected-output comparisons, representative repository/commit histories, and
   regression commands before deep-analysis behavior can be promoted.
 
+## Runnable Engine
+
+The phases above are no longer hand-authored JSON only. `scripts/evaluator-rag-run.js`
+(backed by `scripts/lib/evaluator-rag/`) executes them for a given scenario:
+
+```bash
+npm run harness:evaluate -- stale-pr-salvage-maintainer-branch --format json
+# or, inside Claude Code:
+/harness-evaluate stale-pr-salvage-maintainer-branch
+```
+
+Guarantees enforced in code, not only in this document:
+
+- **Retrieval reads only declared local sources.** Only `sources[]` entries
+  with a `path` field are read, and only when that path resolves under the
+  repo root (`scripts/lib/evaluator-rag/evidence-reader.js`). External
+  sources (`github_pr`, `github_actions`, etc.) are recorded as
+  `external_not_fetched` rather than silently skipped.
+- **Verification is deterministic.** Candidates are matched against a
+  scenario's `acceptance_gates`/`forbidden_actions` plus a fixed,
+  scenario-independent list of forbidden verbs (`git commit`/`push`/`merge`,
+  `gh pr merge/close/comment`, `gh release`, `npm publish`, `git tag`) —
+  see `scripts/lib/evaluator-rag/verifier.js`. No model call inside the
+  engine.
+- **Promotion writes only inside a run-scoped directory.**
+  `.evaluator-rag/runs/<scenario_id>/<run_id>/` — enforced by
+  `assertInsideRunRoot` in `scripts/lib/evaluator-rag/promoter.js`, which
+  throws rather than writing outside that root. It never touches `skills/`,
+  `agents/`, `commands/`, or this fixture corpus.
+
+Each scenario needs a `candidates.json` alongside its `scenario.json`
+declaring structured proposals (`candidate_id`, `actions`, `claims:
+[{gate, evidence}]`, optional `rollback`). The regression fixture proving a
+bad proposal is rejected — called for above — now exists as an executable
+test: `examples/evaluator-rag-prototype/candidates.json` defines both the
+`maintainer-salvage-branch` candidate (accepted) and the
+`blind-cherry-pick-translations` candidate (rejected for performing a
+forbidden `git commit`/`git push` and matching the "blindly cherry-picking
+bulk localization" forbidden action), and
+`tests/scripts/evaluator-rag-run.test.js` asserts the engine reproduces both
+decisions on every run. The other five scenarios in this corpus do not yet
+have a `candidates.json` — authoring one per scenario is separate follow-up
+work, not something this engine does automatically.
+
 ## ECC Tools Mapping
 
 ECC Tools already flags missing RAG/evaluator evidence for retrieval,

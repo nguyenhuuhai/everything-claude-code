@@ -64,6 +64,7 @@ function buildExpectedPublishPaths(repoRoot) {
     "scripts/repair.js",
     "scripts/harness-adapter-compliance.js",
     "scripts/harness-audit.js",
+    "scripts/evaluator-rag-run.js",
     "scripts/session-inspect.js",
     "scripts/uninstall.js",
     "scripts/gemini-adapt-agents.js",
