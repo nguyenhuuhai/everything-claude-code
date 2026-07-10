@@ -142,12 +142,18 @@ Current prototype:
   evaluator/RAG artifact contract.
 - `examples/evaluator-rag-prototype/` records the first scenario spec, trace,
   report, candidate playbook, and verifier result for stale-PR salvage.
+- `scripts/evaluator-rag-run.js` (`/harness-evaluate`) is a runnable engine
+  that executes the loop for a scenario: read-only retrieval, deterministic
+  verification, and promotion confined to a run-scoped output directory.
 
 Verification:
 
 - read-only prototype that emits a trace, report, candidate playbook, and
-  verifier result
-- regression fixture proving a bad proposal is rejected
+  verifier result — now executable via `npm run harness:evaluate`, not only
+  hand-authored fixtures
+- regression fixture proving a bad proposal is rejected — codified as
+  `tests/scripts/evaluator-rag-run.test.js`, which asserts the engine
+  rejects `blind-cherry-pick-translations` on every run
 
 ### AgentShield Enterprise Security Platform
 

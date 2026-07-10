@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "totalCommands": 75,
+  "totalCommands": 76,
   "commands": [
     {
       "command": "aside",
@@ -265,6 +265,15 @@
       "allAgents": [],
       "skills": [],
       "path": "commands/harness-audit.md"
+    },
+    {
+      "command": "harness-evaluate",
+      "description": "Run an evaluator/RAG scenario end-to-end and return its trace, report, and promoted playbook.",
+      "type": "review",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": [],
+      "path": "commands/harness-evaluate.md"
     },
     {
       "command": "hookify-configure",
@@ -807,7 +816,7 @@
       "orchestration": 6,
       "planning": 2,
       "refactoring": 1,
-      "review": 9,
+      "review": 10,
       "testing": 47
     },
     "topAgents": [

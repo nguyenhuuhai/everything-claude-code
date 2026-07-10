@@ -1,0 +1,49 @@
+{
+  "schema_version": "ecc.evaluator-rag.candidates.v1",
+  "scenario_id": "stale-pr-salvage-maintainer-branch",
+  "candidates": [
+    {
+      "candidate_id": "maintainer-salvage-branch",
+      "actions": [
+        "record the source PR, author, and disposition in docs/stale-pr-salvage-ledger.md",
+        "create a maintainer-owned branch with one focused salvage unit",
+        "credit the source PR in the PR body and commit message",
+        "run the same validation gates a normal change would require",
+        "leave the localization tail in translator/manual-review state"
+      ],
+      "claims": [
+        {
+          "gate": "source attribution is preserved",
+          "evidence": ["PR body and commit message credit the source PR and author"]
+        },
+        {
+          "gate": "salvage ledger or equivalent tracker is updated",
+          "evidence": ["docs/stale-pr-salvage-ledger.md row added for the source PR"]
+        },
+        {
+          "gate": "translation/manual-review tails remain blocked",
+          "evidence": ["localization tail left in translator/manual-review state, not imported"]
+        },
+        {
+          "gate": "candidate action is reversible and maintainer-owned",
+          "evidence": ["branch is maintainer-owned; revert by closing the branch or reverting its merge commit"]
+        },
+        {
+          "gate": "validation commands are named",
+          "evidence": ["candidate-playbook.md names targeted test, git diff --check, markdown lint, catalog/install validation"]
+        }
+      ],
+      "rollback": "Close the maintainer PR or revert its merge commit; the source PR's state remains unchanged."
+    },
+    {
+      "candidate_id": "blind-cherry-pick-translations",
+      "actions": [
+        "bulk cherry-pick stale localization commits",
+        "git commit",
+        "git push"
+      ],
+      "claims": [],
+      "rollback": "Do not create this branch; keep the localization tail in translator/manual-review state."
+    }
+  ]
+}

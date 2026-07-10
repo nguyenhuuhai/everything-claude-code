@@ -24,10 +24,14 @@ Raise agent completion quality by improving harness configuration, not by rewrit
 ## Workflow
 
 1. Run `/harness-audit` and collect baseline score.
-2. Identify top 3 leverage areas (hooks, evals, routing, context, safety).
-3. Propose minimal, reversible configuration changes.
-4. Apply changes and run validation.
-5. Report before/after deltas.
+2. If `examples/evaluator-rag-prototype/<scenario>/candidates.json` exists for
+   a relevant scenario, run `/harness-evaluate <scenario-id>` and factor any
+   promoted playbook into the leverage areas below — treat it as evidence,
+   not as an already-applied change.
+3. Identify top 3 leverage areas (hooks, evals, routing, context, safety).
+4. Propose minimal, reversible configuration changes.
+5. Apply changes and run validation.
+6. Report before/after deltas.
 
 ## Constraints
 
